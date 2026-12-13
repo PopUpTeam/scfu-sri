@@ -75,7 +75,7 @@ let month=first(d)
 function program(n){
  const i=(n-start+13)%14,w=i%7,early=i===1,items=[]
  function add(name,t,u,key,color='',desc='',paid=false,note=''){
- if(n===a&&t&&t<'14:30'||n===b&&(!t||t>='11:00'))return
+ if(n===a&&t&&t<'14:30')return
  items.push({name,t,u,key,color,desc,paid,note})}
  const breakfast=()=>add('Завтрак',w===2?'07:15':'09:30',w===2?'08:15':'10:30','food','peach')
  const skate=()=>add('Surfskate',w===0?'20:15':'08:15',w===0?'22:15':'10:15','skate','lilac','В скейт-парке отрабатываем базовые элементы серфинга на суше. Урок длится 1,5 часа.',true,w===0?'Урок с 20:45 до 22:15':'Урок с 08:45 до 10:15')
@@ -83,7 +83,7 @@ function program(n){
  if(w>=5){
  if(n!==start)breakfast()
  let sat=n-(w-5)
- if(sat>=min()&&sat+1<=max()&&sat>=start&&sat+1<=end&&sat!==a&&sat+1!==b)
+ if(sat>=min()&&sat+1<=max()&&sat>=start&&sat+1<=end&&sat!==a)
  add('Центр острова','','','sun','mint','По желанию гостей организуем экскурсию на выходные с ночёвкой. В программе Элла, водопад Равана, Малый пик Адама, чайные плантации и фабрика, утренняя медитация.',true,short(sat)+' – '+short(sat+1)+' · 2 дня')
  return items}
  if(w!==2)surf(true)
@@ -298,7 +298,7 @@ function select(n){
  $('title').textContent=fmt(d,{month:'long',day:'numeric'})
  nav('days',['Предыдущий день','Следующий день'],[d>min()?d-1:null,d<max()?d+1:null],changeDay)
  const items=program(d),box=$('events')
- box.innerHTML=(d===a?'<p class="muted">Заселение с 14:30</p>':d===b?'<p class="muted">Выезд до 11:00</p>':'')+([0,6].includes(date(d).getUTCDay())?'<p style="margin:12px 0">Выходной</p>':!items.length?'<p>Нет запланированных занятий</p>':'')
+ box.innerHTML=(d===a?'<p class="muted">Заселение с 14:30</p>':d===b?'<p class="muted">Выезд из комнаты до 11:00</p>':'')+([0,6].includes(date(d).getUTCDay())?'<p style="margin:12px 0">Выходной</p>':!items.length?'<p>Нет запланированных занятий</p>':'')
  for(let e of items){
  let yacht=e.name==='Яхта',free=yacht&&a&&b-a>=13
  let cost=e.key==='party'?'':free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
@@ -315,7 +315,7 @@ function select(n){
 $('reset').onclick=()=>{if(!pending)a=b=null;select(d)}
 $('range').onclick=()=>{
  let x=Math.min(pending??a??d,end-1)
- modal('Даты заезда','<form><label>Заезд с 14:30<input required type="date" id="arrival" min="'+iso(start)+'" max="'+iso(end-1)+'" value="'+iso(x)+'"></label><label>Выезд до 11:00<input required type="date" id="departure" max="'+iso(end)+'" value="'+iso((pending?null:b)??Math.min(x+7,end))+'"></label><div class="line">'+[7,14,21].map(n=>'<button type="button" class="action" data-n="'+n+'">'+n+' '+(n===21?'ночь':'ночей')+'</button>').join('')+'</div><button class="primary full action">Показать расписание</button></form>',icon('calendar'))
+ modal('Даты заезда','<form><label>Заезд с 14:30<input required type="date" id="arrival" min="'+iso(start)+'" max="'+iso(end-1)+'" value="'+iso(x)+'"></label><label>Выезд из комнаты до 11:00<input required type="date" id="departure" max="'+iso(end)+'" value="'+iso((pending?null:b)??Math.min(x+7,end))+'"></label><div class="line">'+[7,14,21].map(n=>'<button type="button" class="action" data-n="'+n+'">'+n+' '+(n===21?'ночь':'ночей')+'</button>').join('')+'</div><button class="primary full action">Показать расписание</button></form>',icon('calendar'))
  let from=$('arrival'),to=$('departure'),len=day(to.value)-x
  function update(){let f=day(from.value);if(!Number.isFinite(len)||len<1)len=7;if(!Number.isFinite(f)||f>=end||f<start)return;to.min=iso(f+1);to.value=iso(Math.min(end,f+len));document.querySelectorAll('[data-n]').forEach(btn=>{btn.disabled=f+Number(btn.dataset.n)>end;btn.onclick=()=>{len=Number(btn.dataset.n);update()}})}
  from.onchange=update;to.onchange=()=>{if(to.checkValidity())len=day(to.value)-day(from.value)};update()
