@@ -64,7 +64,7 @@ function program(n){
  if(n===a&&t&&t<'14:30'||n===b&&(!t||t>='11:00'))return
  items.push({name,t,u,key,color,desc,paid,note})}
  const breakfast=()=>add('Завтрак',w===2?'07:15':'09:30',w===2?'08:15':'10:30','food','peach')
- const skate=()=>add('Surfskate',w===0?'20:15':'08:15',w===0?'21:45':'09:45','skate','lilac','В скейт-парке отрабатываем базовые элементы серфинга на суше.',true)
+ const skate=()=>add('Surfskate',w===0?'20:15':'08:15',w===0?'22:15':'10:15','skate','lilac','В скейт-парке отрабатываем базовые элементы серфинга на суше. Урок длится 1,5 часа.',true,w===0?'Урок с 20:45 до 22:15':'Урок с 08:45 до 10:15')
  const surf=am=>add('Серфинг',am?'06:40':'15:40',am?'09:00':'18:00','wave','','Выезд из кемпа в '+(am?'06:40':'15:40')+'. Урок длится два часа. Время возвращения зависит от дороги.',false,am?'Урок с 07:00 до 09:00':'Урок с 16:00 до 18:00')
  if(w>=5){
  if(n!==start)breakfast()
@@ -120,9 +120,10 @@ function select(n){
  let cost=e.key==='party'?'':free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
  let sym='<span class="icon '+e.color+'">'+icon(e.key)+'</span>',el=document.createElement('button')
  el.className='event'
+ const departure=e.name==='Серфинг'||e.name==='Surfskate'
  let note=[e.note,e.paid?cost:''].filter(Boolean).join(' · ')
- el.innerHTML='<time>'+(e.t?e.t+'<span>'+(e.name==='Серфинг'?'выезд':e.u)+'</span>':'—')+'</time>'+sym+'<span><b>'+e.name+'</b><span class="muted">'+note+'</span></span>'+icon('right')
- el.onclick=()=>modal(e.name,'<p>'+short(d)+(e.t?' · '+(e.name==='Серфинг'?'Выезд в '+e.t:e.t+(e.u?'–'+e.u:'')):'')+'</p>'+[e.note,e.desc,cost,yacht&&!a?'При более коротком заезде оплачивается отдельно.':free?'Остальные поездки оплачиваются отдельно.':'',e.paid?'Необходима предварительная запись.':''].filter(Boolean).map(s=>'<p>'+s+'</p>').join(''),sym)
+ el.innerHTML='<time>'+(e.t?e.t+'<span>'+(departure?'выезд':e.u)+'</span>':'—')+'</time>'+sym+'<span><b>'+e.name+'</b><span class="muted">'+note+'</span></span>'+icon('right')
+ el.onclick=()=>modal(e.name,'<p>'+short(d)+(e.t?' · '+(departure?'Выезд в '+e.t:e.t+(e.u?'–'+e.u:'')):'')+'</p>'+[e.note,e.desc,cost,yacht&&!a?'При более коротком заезде оплачивается отдельно.':free?'Остальные поездки оплачиваются отдельно.':'',e.paid?'Необходима предварительная запись.':''].filter(Boolean).map(s=>'<p>'+s+'</p>').join(''),sym)
  box.append(el)}
  let url=new URL(location.href);url.search=new URLSearchParams({day:iso(d),...(a?{in:iso(a),out:iso(b)}:{})});if(location.protocol!=='file:')history.replaceState(null,'',url)
 }
