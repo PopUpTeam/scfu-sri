@@ -117,7 +117,7 @@ function select(n){
  box.innerHTML=(d===a?'<p class="muted">Заселение с 14:30</p>':d===b?'<p class="muted">Выезд до 11:00</p>':'')+([0,6].includes(date(d).getUTCDay())?'<p style="margin:12px 0">Выходной</p>':!items.length?'<p>Нет запланированных занятий</p>':'')
  for(let e of items){
  let yacht=e.name==='Яхта',free=yacht&&a&&b-a>=13
- let cost=free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
+ let cost=e.key==='party'?'':free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
  let sym='<span class="icon '+e.color+'">'+icon(e.key)+'</span>',el=document.createElement('button')
  el.className='event'
  let note=[e.note,e.paid?cost:''].filter(Boolean).join(' · ')
