@@ -74,7 +74,7 @@ function program(n){
  return items}
  if(w!==2)surf(true)
  breakfast()
- if(i===2)add('SUP-прогулка','08:15','10:15','wave','','Два часа на сапах по реке среди тропических джунглей.',true)
+ if(i===2)add('SUP-прогулка','08:15','11:00','wave','','Прогулка на сапах по реке среди тропических джунглей.',true,'До 11:00')
  if(i===9)skate()
  if(i===4)add('Видеоразбор Line-up','12:30','','video','lilac')
  if(w===0||w===2)add('Тренировка на суше','13:00','14:00','sport','mint','С Сашей отрабатываем элементы серфинга на суше, в бассейне и с учебной доской на берегу.',false,'С Сашей')
@@ -120,8 +120,9 @@ function select(n){
  let cost=e.key==='party'?'':free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
  let sym='<span class="icon '+e.color+'">'+icon(e.key)+'</span>',el=document.createElement('button')
  el.className='event'
- const departure=e.name==='Серфинг'||e.name==='Surfskate'
- let note=[e.note,e.paid?cost:''].filter(Boolean).join(' · ')
+ const trip=['Яхта','Пагода мира','Фишмаркет','Галле на Crazy Bus','Озеро Коггала'].includes(e.name)
+ const departure=trip||['Серфинг','Surfskate','SUP-прогулка'].includes(e.name)
+ let note=[e.note,trip?'Возвращение в '+e.u:'',e.paid?cost:''].filter(Boolean).join(' · ')
  el.innerHTML='<time>'+(e.t?e.t+'<span>'+(departure?'выезд':e.u)+'</span>':'—')+'</time>'+sym+'<span><b>'+e.name+'</b><span class="muted">'+note+'</span></span>'+icon('right')
  el.onclick=()=>modal(e.name,'<p>'+short(d)+(e.t?' · '+(departure?'Выезд в '+e.t:e.t+(e.u?'–'+e.u:'')):'')+'</p>'+[e.note,e.desc,cost,yacht&&!a?'При более коротком заезде оплачивается отдельно.':free?'Остальные поездки оплачиваются отдельно.':'',e.paid?'Необходима предварительная запись.':''].filter(Boolean).map(s=>'<p>'+s+'</p>').join(''),sym)
  box.append(el)}
