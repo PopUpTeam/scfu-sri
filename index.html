@@ -98,11 +98,11 @@ function program(n){
  add('Лекция',''+(early?'11:00':'13:00'),early?'12:30':'14:30','book','mint','',false,'С Сашей Перским')
  add('Видеоразбор',early?'12:30':'14:30',early?'14:00':'16:00','video','lilac')
  if(early)add('Яхта','15:15','19:00','boat','','Морская прогулка на яхте. Возвращаемся в 19:00.',true)
- if(i===8)add('Пагода мира','16:20','20:00','sun','peach','Медитируем в храме и встречаем закат у Пагоды мира. Возвращаемся в 20:00.')
- if(w===3)add('Фишмаркет','17:15','20:00','food','peach','Ужин из свежих морепродуктов. Возвращаемся в 20:00.')
+ if(i===8)add('Буддийский храм и Пагода мира','16:20','20:00','sun','peach','Медитируем в храме и встречаем закат у Пагоды мира. Возвращаемся в 20:00.')
+ if(w===3)add('Ужин морепродуктами','17:15','20:00','food','peach','Ужин из свежих морепродуктов. Возвращаемся в 20:00.')
  add(w===1?'Lazies':'Lamana','','','party','rose','',false,'Вечеринка · по желанию')}
  if(i===4)add('Галле на Crazy Bus','15:15','21:00','sun','rose','Гуляем по старинному форту Галле. Возвращаемся в 21:00.')
- if(i===11){add('Озеро Коггала','16:00','18:30','boat','','Прогулка на лодках по озеру Коггала. Возвращаемся в 18:30.');add('BBQ на вилле','19:30','21:00','food','peach')}
+ if(i===11){add('Сафари на лодках по озеру Коггала','16:00','18:30','boat','','Прогулка на лодках по озеру Коггала. Возвращаемся в 18:30.');add('BBQ на вилле','19:30','21:00','food','peach')}
  return items
 }
 function modal(h,html,sym){$('heading').textContent=h;$('info').innerHTML=html;$('symbol').innerHTML=sym;$('popup').showModal()}
@@ -304,7 +304,7 @@ function select(n){
  let cost=e.key==='party'?'':free?'Одна поездка включена в заезд':yacht&&!a?'Одна поездка включена от 13 ночей':e.paid?'Оплачивается отдельно':'Включено в программу'
  let sym='<span class="icon '+e.color+'">'+icon(e.key)+'</span>',el=document.createElement('button')
  el.className='event'
- const trip=['Яхта','Пагода мира','Фишмаркет','Галле на Crazy Bus','Озеро Коггала'].includes(e.name)
+ const trip=['Яхта','Буддийский храм и Пагода мира','Ужин морепродуктами','Галле на Crazy Bus','Сафари на лодках по озеру Коггала'].includes(e.name)
  const departure=trip||['Серфинг','Surfskate','SUP-прогулка'].includes(e.name)
  let note=[e.note,trip?'Возвращение в '+e.u:'',e.paid?cost:''].filter(Boolean).join(' · ')
  el.innerHTML='<time>'+(e.t?e.t+'<span>'+(departure?'выезд':e.u)+'</span>':'—')+'</time>'+sym+'<span><b>'+e.name+'</b><span class="muted">'+note+'</span></span>'+icon('right')
